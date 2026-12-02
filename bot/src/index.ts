@@ -1,4 +1,4 @@
-import { Bot, BotController, FALLBACK_COMMAND, WELCOME_INTENT_NAME, WELCOME_INTENT_SLOTS, HELP_INTENT_NAME } from 'umbot';
+import { Bot, BotController, FALLBACK_COMMAND, WELCOME_INTENT_NAME, WELCOME_INTENT_SLOTS, HELP_INTENT_NAME, HELP_INTENT_SLOTS } from 'umbot';
 import { setText } from './utils';
 import { AlisaAdapter, TelegramAdapter } from 'umbot/plugins';
 import { FileAdapter } from 'umbot/plugins';
@@ -19,7 +19,7 @@ bot.setAppConfig({
 bot.setPlatformParams({
     welcome_text: 'Привет, пилот! 🏎💨\nДобро пожаловать в комьюнити Fm1p1ss!\n\nСимрейсинг — это не просто кручение руля в одиночку. Это про поиск единомышленников, соперничество на трассе и помощь друг другу. Здесь мы собираемся, чтобы вместе покорять трассы в Assetto Corsa Competizione — от первых кругов до серьёзных баттлов.\n\nВыбери нужный раздел в меню ниже, чтобы начать 👇',
     help_text: 'Не нашли нужного варианта?\nнажимайте кнопку снизу',
-    empty_text: 'Хм, я не понял команду 🤔\n\nДавай вернёмся в меню — там всё понятно и по кнопкам. Выбирай раздел 👇',
+    empty_text: '@AcetagtBot - bot канала Fmp1lss\n',
     intents: [],
 });
 
@@ -74,15 +74,15 @@ function __setups_paid(ctrl: BotController): void {
 
 /** Ответ: "🏎 Push-сетап — 399 ₽ Агрессивная настройка под б..." */
 function __paid_push(ctrl: BotController): void {
-    setText(ctrl, '🏎 Push-сетап — 399 ₽\n\nАгрессивная настройка под быстрый круг: машина едет на пределе, но требует аккуратной работы рулём.\n\n⚠️ Важно: цена указана за сетап под ОДНУ конкретную машину. Работает на всём действующем паке трасс ACC.\n\n⚙️ Как получить:\n1. Нажми «💳 Оплатить 399 ₽» ниже.\n2. Введи свою почту (или контакт) на странице оплаты.\n3. Сразу после успешной оплаты файл сетапа автоматически придет тебе на почту.\n\nНикаких ожиданий и ручной выдачи — всё приходит моментально! 🚀');
-    ctrl.buttons.addBtn('💳 Оплатить 399 ₽', '', '', { inline: true });
+    setText(ctrl, '🏎 Push-сетап — 399 ₽\n\nАгрессивная настройка под быстрый круг: машина едет на пределе, но требует аккуратной работы рулём.\n\n⚠️ Важно: цена за сетап под ОДНУ конкретную машину (действует на всём актуальном паке трасс).\n\n⚙️ Как получить:\n1. Нажми «💳 Оплатить 399 ₽» ниже.\n2. Переведи 399 ₽ через DonationAlerts или на карту -.\n3. После оплаты ОБЯЗАТЕЛЬНО напиши мне в личку @[ТВОЙ_НИК] и прикрепи скриншот чека, а также укажи машину, под которую нужен сетап.\n\nЯ выдам файл вручную в течение дня. Спасибо за поддержку! 🚀');
+    ctrl.buttons.addLink('💳 Оплатить 399 ₽(DONATIONALERTS)', 'https://www.donationalerts.com/r/4mp1lss3');
     ctrl.buttons.addBtn('🔙 Назад', '', { command: '[go:6]' }, { inline: true });
 }
 
 /** Ответ: "🛡 Save-сетап — 299 ₽ Стабильная настройка под дл..." */
 function __paid_save(ctrl: BotController): void {
-    setText(ctrl, '🛡 Save-сетап — 299 ₽\n\nСтабильная настройка под длинную гонку: машина предсказуема, резина живёт, ошибки прощает.\n\n⚠️ Важно: цена указана за сетап под ОДНУ конкретную машину. Работает на всём действующем паке трасс ACC.\n\n⚙️ Как получить:\n1. Нажми «💳 Оплатить 299 ₽» ниже.\n2. Введи свою почту (или контакт) на странице оплаты.\n3. Сразу после успешной оплаты файл сетапа автоматически придет тебе на почту.\n\nНикаких ожиданий и ручной выдачи — всё приходит моментально! 🚀');
-    ctrl.buttons.addBtn('💳 Оплатить 299 ₽', '', '', { inline: true });
+    setText(ctrl, '🛡 Save-сетап — 299 ₽\n\nСтабильная настройка под длинную гонку: машина предсказуема, резина живёт, ошибки прощает.\n\n⚠️ Важно: цена за сетап под ОДНУ конкретную машину (действует на всём актуальном паке трасс).\n\n⚙️ Как получить:\n1. Нажми «💳 Оплатить 299 ₽» ниже.\n2. Переведи 299 ₽ через DonationAlerts или на карту -.\n3. После оплаты ОБЯЗАТЕЛЬНО напиши мне в личку @[ТВОЙ_НИК] и прикрепи скриншот чека, а также укажи машину, под которую нужен сетап.\n\nЯ выдам файл вручную в течение дня. Спасибо за поддержку! 🚀');
+    ctrl.buttons.addLink('💳 Оплатить 299 ₽ (DONATIONALERTS)', 'https://www.donationalerts.com/r/4mp1lss3');
     ctrl.buttons.addBtn('🔙 Назад', '', { command: '[go:6]' }, { inline: true });
 }
 
@@ -116,15 +116,15 @@ function __track_guides(ctrl: BotController): void {
 function __weekly_subscribe(ctrl: BotController): void {
     ctrl.userData.subscribed_to_weekly = 'true';
     setText(ctrl, 'Готово! 🔔\n\nТеперь я буду напоминать тебе лично, когда выйдет новый «Сетап недели». Ничего не пропустишь.\n\nКуда дальше? 👇');
-    ctrl.buttons.addBtn('🔙 Назад', '', '', { inline: true });
-    ctrl.buttons.addBtn('🏎 В главное меню', '', '', { inline: true });
+    ctrl.buttons.addBtn('🔙 Назад', '', { command: '[go:13]' }, { inline: true });
+    ctrl.buttons.addBtn('🏎 В главное меню', '', { command: '[go:16]' }, { inline: true });
 }
 
 /** Ответ: "❤️ Поддержи развитие Fm1p1ss Создание качественны..." */
 function __support_menu(ctrl: BotController): void {
     setText(ctrl, '❤️ Поддержи развитие Fm1p1ss\n\nСоздание качественных сетапов, разборы трасс и развитие комьюнити требуют времени и сил. \n\nЕсли ты хочешь получить продвинутую настройку под свою машину — переходи в раздел платных сетапов. Если просто хочешь отблагодарить проект — сделай донат. \n\nЛюбая поддержка помогает делать контент ещё круче! 🚀');
     ctrl.buttons.addBtn('🏎 Купить сетап (Push / Save)', '', { command: '[go:6]' }, { inline: true });
-    ctrl.buttons.addBtn('☕ Просто донат', '', { command: '[go:16]' }, { inline: true });
+    ctrl.buttons.addBtn('☕ Просто донат', '', { command: '[go:17]' }, { inline: true });
     ctrl.buttons.addBtn('🔙 Назад', '', { command: '[go:7]' }, { inline: true });
 }
 
@@ -220,9 +220,23 @@ bot.addAction('[go:15]', (cmd: string, ctrl: BotController): void => {
     __weekly_subscribe(ctrl);
 });
 
-/** Кнопка «☕ Просто донат» → response «support_donate» */
+/** Кнопка «🏎 В главное меню» → command «welcome» */
 bot.addAction('[go:16]', (cmd: string, ctrl: BotController): void => {
+    ctrl.originalUserCommand = '🏎 В главное меню';
+    ctrl.userCommand = ctrl.originalUserCommand.toLowerCase().trim();
+    __cmd_welcome(ctrl.userCommand, ctrl);
+});
+
+/** Кнопка «☕ Просто донат» → response «support_donate» */
+bot.addAction('[go:17]', (cmd: string, ctrl: BotController): void => {
     __support_donate(ctrl);
+});
+
+/** Кнопка «🔙 В главное меню» → command «welcome» */
+bot.addAction('[go:18]', (cmd: string, ctrl: BotController): void => {
+    ctrl.originalUserCommand = '🔙 В главное меню';
+    ctrl.userCommand = ctrl.originalUserCommand.toLowerCase().trim();
+    __cmd_welcome(ctrl.userCommand, ctrl);
 });
 
 /** Команда "welcome (Старт)": активируется на [] */
@@ -235,30 +249,46 @@ function __cmd_welcome(cmd: string, ctrl: BotController): void {
 }
 bot.addCommand(WELCOME_INTENT_NAME, ['/start', ...WELCOME_INTENT_SLOTS], __cmd_welcome);
 
-/** Команда "fallback (Неизвестная команда)": активируется на [] */
+/** Команда "trigger_discord": активируется на [дискорд, дис, дс...] */
+bot.addCommand('trigger_discord', ['дискорд', 'дис', 'дс', 'discord'], (cmd: string, ctrl: BotController): void => {
+    ctrl.userData.userName = ctrl.originalUserCommand ?? cmd;
+    setText(ctrl, 'Наш дискорд сервер 👇');
+    ctrl.buttons.addBtn('🔙 Назад', '', { command: '[go:7]' }, { inline: true });
+    ctrl.buttons.addLink('Вступить в дс', 'https://discord.gg/Qe8hwcDcf');
+});
+
+/** Команда "command": активируется на [связаться, владелец, хелп...] */
+bot.addCommand('command', ['связаться', 'владелец', 'хелп', 'help', 'помощь'], (cmd: string, ctrl: BotController): void => {
+    setText(ctrl, 'Не нашли нужного варианта?\nнажимайте кнопку снизу');
+    ctrl.buttons.addLink('Связаться', 'https://t.me/Vladyssimo');
+    ctrl.buttons.addBtn('🔙 Назад', '', { command: '[go:7]' }, { inline: true });
+});
+
+/** Команда "trigger_setup": активируется на [setup, сетап, сетапы] */
+bot.addCommand('trigger_setup', ['setup', 'сетап', 'сетапы'], (cmd: string, ctrl: BotController): void => {
+    setText(ctrl, 'Выбери, что тебе нужно 👇\n\n🟢 Бесплатные сетапы — базовые настройки, чтобы сразу поехать стабильно.\n💎 Платные сетапы — пуш и сейв под конкретную машину (пак действующих трасс).');
+    ctrl.buttons.addBtn('🟢 Бесплатные сетапы ', '', { command: '[go:5]' }, { inline: true });
+    ctrl.buttons.addBtn('💎 Платные сетапы', '', { command: '[go:6]' }, { inline: true });
+});
+
+/** Команда "command_1": активируется на [бот, где бот, нужен сетап...] */
+bot.addCommand('command_1', ['бот', 'где бот', 'нужен сетап', 'где сетап', 'где сетапы', 'где купить', 'купить'], (cmd: string, ctrl: BotController): void => {
+    ctrl.userData.userName = ctrl.originalUserCommand ?? cmd;
+    setText(ctrl, '@AcetagtBot - bot канала Fmp1lss\n');
+    ctrl.buttons.addBtn('🔙 В главное меню', '', { command: '[go:18]' }, { inline: true });
+});
+
+/** Справка из настроек бота: активируется на «помощь», «что ты умеешь» */
+bot.addCommand(HELP_INTENT_NAME, [...HELP_INTENT_SLOTS], (cmd: string, ctrl: BotController): void => {
+    setText(ctrl, 'Не нашли нужного варианта?\nнажимайте кнопку снизу');
+});
+
 bot.addCommand(FALLBACK_COMMAND, [], (cmd: string, ctrl: BotController): void => {
     // Начало диалога (новая сессия голосового ассистента, «Начать»): приветствие, а не «не понял»
     if (ctrl.messageId === 0) {
         return __cmd_welcome(cmd, ctrl);
     }
-    setText(ctrl, 'Хм, я не понял команду 🤔\n\nДавай вернёмся в меню — там всё понятно и по кнопкам. Выбирай раздел 👇');
-    ctrl.buttons.addBtn('🏁 Сетапы', '', { command: '[go:1]' }, { inline: true });
-    ctrl.buttons.addBtn('📚 Обучение', '', { command: '[go:2]' }, { inline: true });
-    ctrl.buttons.addBtn('💎 Поддержать', '', { command: '[go:3]' }, { inline: true });
-    ctrl.buttons.addBtn('🏎 О комьюнити', '', { command: '[go:4]' }, { inline: true });
-});
-
-/** Команда "help (Помощь)": активируется на [] */
-bot.addCommand(HELP_INTENT_NAME, [], (cmd: string, ctrl: BotController): void => {
-    setText(ctrl, 'Не нашли нужного варианта?\nнажимайте кнопку снизу');
-    ctrl.buttons.addLink('Связаться ', 'https://t.me/Fm1plss');
-});
-
-/** Команда "trigger_discord": активируется на [дискорд, дис, дс...] */
-bot.addCommand('trigger_discord', ['дискорд', 'дис', 'дс', 'discord'], (cmd: string, ctrl: BotController): void => {
-    ctrl.userData.userName = ctrl.originalUserCommand ?? cmd;
-    setText(ctrl, 'ссылка на дс');
-    ctrl.buttons.addBtn('🔙 Назад', '', { command: '[go:7]' }, { inline: true });
+    setText(ctrl, '@AcetagtBot - bot канала Fmp1lss\n');
 });
 
 bot.start("localhost", 3000);

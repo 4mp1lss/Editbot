@@ -1,4 +1,4 @@
-# my-first-bot
+# Fm1plssbot
 
 Бот сгенерирован из flow.json командой `umbot create from-flow` ([umbot](https://github.com/max36895/umbot)). Логика бота — в `src/index.ts`.
 
